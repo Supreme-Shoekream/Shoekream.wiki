@@ -47,17 +47,17 @@ if(cnt == 5){
   ```
 참고: https://nevertrustbrutus.tistory.com/310
 
-2. CSS 선택자
+2. CSS 선택자<br>
 참고: https://webty.tistory.com/60
 
-3. [javascript] document 객체의 메소드
+3. [javascript] document 객체의 메소드<br>
 참고: http://www.tcpschool.com/javascript/js_dom_document
 
-4. Select Object Properties
+4. Select Object Properties<br>
 선택된객체.length : 객체 안 요소개수
 참고: https://www.w3schools.com/jsref/dom_obj_select.asp
 
-5. jquery 문법
+5. jquery 문법<br>
 참고: https://soft91.tistory.com/9
 
 ### 예제(buycheck.html buycheck.js)
