@@ -39,7 +39,7 @@ if(cnt == 5){
   ```
 	<방법3> 이벤트 객체: 비추천 -> 생략
 
-	<방법4> addEventListener 방식: 제일 추천하는 방식 (하나의 이벤트 대상에 복수의 동일 이벤트 타입 리스너를 등록가능)
+	<방법4> addEventListener 방식: 제일 추천하는 방식 <br>(하나의 이벤트 대상에 복수의 동일 이벤트 타입 리스너를 등록가능)
   ```
   <script>
       DOM객체. addEventListener(이벤트명, 실행할 함수명, 옵션)
@@ -54,7 +54,7 @@ if(cnt == 5){
 참고: http://www.tcpschool.com/javascript/js_dom_document
 
 4. Select Object Properties<br>
-선택된객체.length : 객체 안 요소개수
+선택된객체.length : 객체 안 요소개수<br>
 참고: https://www.w3schools.com/jsref/dom_obj_select.asp
 
 5. jquery 문법<br>
