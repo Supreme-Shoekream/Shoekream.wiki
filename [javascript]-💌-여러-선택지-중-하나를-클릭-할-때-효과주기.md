@@ -22,24 +22,24 @@
 }
 ```
 
-__이제 클릭하면 클릭한 애만 active클래스를 추가해줄거다! 그러면 효과가 적용되니까!__	
-4. 선택지들을 모두 가져와 이벤트를 등록해준다.
-5. 그 이벤트는 active라는 class를 remove시키는 것! 
-(하나만 선택되야 하기 때문에 기존에 있던 active 클래스가 있다면 지워줘야 한다.)
-6. 그리고 나서 클릭한 그 아이만 class를 add시킨다!
-7. 나는 추가 효과로 선택시 버튼 하나를 활성화 시킬거다! display를 block으로 바꿔줄거다.
+__이제 클릭하면 클릭한 애만 active클래스를 추가해줄거다! 그러면 효과가 적용되니까!__<br>
+4. 선택지들을 모두 가져와 이벤트를 등록해준다.<br>
+5. 그 이벤트는 active라는 class를 remove시키는 것! <br>
+(하나만 선택되야 하기 때문에 기존에 있던 active 클래스가 있다면 지워줘야 한다.)<br>
+6. 그리고 나서 클릭한 그 아이만 class를 add시킨다!<br>
+7. 나는 추가 효과로 선택시 버튼 하나를 활성화 시킬거다! display를 block으로 바꿔줄거다.<br>
 ```html
 <div class="order_btn_area" style="display: none;" id="next">
 ```
 ### 🎃 필요한 개념
-1. [javascript]이벤트 리스너
-참고: https://nevertrustbrutus.tistory.com/310
-2. [css] 선택자
-참고: https://webty.tistory.com/60
-3. [javascript] document 객체의 메소드
-참고: http://www.tcpschool.com/javascript/js_dom_document
-4. [jquery 문법] 
-참고: https://soft91.tistory.com/9
+1. [javascript]이벤트 리스너<br>
+참고: https://nevertrustbrutus.tistory.com/310<br>
+2. [css] 선택자<br>
+참고: https://webty.tistory.com/60<br>
+3. [javascript] document 객체의 메소드<br>
+참고: http://www.tcpschool.com/javascript/js_dom_document<br>
+4. [jquery 문법] <br>
+참고: https://soft91.tistory.com/9<br>
 
 ### 예제 (buyselect.html buyselect.css buyselect.js)
 ```javascript
