@@ -59,7 +59,7 @@ if(cnt == 5){
 5. jquery 문법
 참고: https://soft91.tistory.com/9
 
-### 예제(buycheck.html buycheck.css buycheck.js)
+### 예제(buycheck.html buycheck.js)
 ```javascript
 <script>
         // 체크 개수 따라 구매계속 버튼 색 바뀌기
