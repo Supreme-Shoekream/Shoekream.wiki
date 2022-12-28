@@ -17,9 +17,11 @@
 
 3.    Size_submit_btn 태그를 클릭 시에 아래의 값을 불러올 수 있도록 해야 한다
 
-`<div class="layer_btn">`
-`<a type="button" class="btn solid disabled medium" id="size_submit_btn"> 확인 </a>`
-`</div>`
+```html
+<div class="layer_btn">`
+    <a type="button" class="btn solid disabled medium" id="size_submit_btn"> 확인 </a>
+</div>
+```
  
 4.    size_layer 클래스 안에 있는 size_item 클래스 안에 있는 btn 클래스의 값을 가져 와야 한다
 
