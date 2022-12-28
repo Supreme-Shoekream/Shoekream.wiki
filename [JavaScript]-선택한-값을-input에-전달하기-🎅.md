@@ -8,7 +8,8 @@
 
 
 ```html
-<input type="text" placeholder="선택하세요" disabled="disabled" autocomplete="off" value="" class="input_txt hover text_fill" name="shoesize" id="input_shoesize">
+<input type="text" placeholder="선택하세요" disabled="disabled" autocomplete="off" 
+value="" class="input_txt hover text_fill" name="shoesize" id="input_shoesize">
 ```
 
 2.    불러 올 값이 있는 장소이다
@@ -44,7 +45,9 @@ The .on() method attaches event handlers to the currently selected set of elemen
 
 ### **예제 (join.html loginStyle.css join.js)**
 
-`$(document).on('click', '#size_submit_btn', function(){
+```js
+$(document).on('click', '#size_submit_btn', function(){
     $(".size_layer").css('display', 'none');//팝업닫고
     $("#input_shoesize").val(document.querySelector('.size_item.active .btn').text.trim());
-});`
+});
+```
