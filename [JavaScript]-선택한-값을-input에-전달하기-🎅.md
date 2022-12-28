@@ -19,17 +19,19 @@
 
 ```html
 <div class="layer_btn">`
-    <a type="button" class="btn solid disabled medium" id="size_submit_btn"> 확인 </a>
+     <a type="button" class="btn solid disabled medium" id="size_submit_btn"> 확인 </a>
 </div>
 ```
  
 4.    size_layer 클래스 안에 있는 size_item 클래스 안에 있는 btn 클래스의 값을 가져 와야 한다
 
-`<div class="size_item">`
-                            `<a type="button" class="btn outlinegrey medium">`
-                                `<span class="info_txt">240</span>`
-                            `</a>`
-                        `</div>`
+```html
+<div class="size_item">
+     <a type="button" class="btn outlinegrey medium">
+         <span class="info_txt">240</span>`
+     </a>
+</div>
+```
  
 ### 🎃 필요한 개념
 1. .value()<br>
