@@ -7,7 +7,7 @@
 1.    전달 받을 value값을 놓을 위치에 id를 설정해준다 (#input_shoesize)
 
 
-`<input type="text" placeholder="선택하세요" disabled="disabled" autocomplete="off" value="" class="input_txt hover text_fill" name="shoesize" id="input_shoesize">`
+```<input type="text" placeholder="선택하세요" disabled="disabled" autocomplete="off" value="" class="input_txt hover text_fill" name="shoesize" id="input_shoesize">```
 
 2.    불러 올 값이 있는 장소이다
 
