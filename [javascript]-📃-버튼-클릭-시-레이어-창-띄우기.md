@@ -1,4 +1,5 @@
 ### ✔ 협업을 위한 개발가이드로 팀원을 위해 작성한 글입니다.
+![image](https://user-images.githubusercontent.com/114373450/209967705-3349d41d-64f8-4ef6-82e8-6a2c8bd1ed07.png)
 
 ### 👀 원리
 div안에 내용을 보이지 않게 설정해두었다가(display : none) 버튼을 클릭했을때 보이도록하는 (display:block) 기능입니다!<br>
