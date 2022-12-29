@@ -59,8 +59,13 @@ items.forEach((item)=>{
     })
 })
 ```
-## 꼭 헤더에 cdn추가하고 적용
+
 ## ⛏ 방법2: jQuery
+### ❗ 주의사항 꼭 head에 jquery cdn추가하기
+```
+<script src="https://code.jquery.com/jquery-3.6.3.min.js"
+    integrity="sha256-pvPw+upLPUjgMXY0G+8O0xUf+/Im1MZjXxxgOcBQBXU=" crossorigin="anonymous"></script>
+```
 ### 👀 원리파악
 위와 동일하다.
 ### 🎃 필요한 개념
