@@ -1,9 +1,9 @@
 ### 👀 원리파악
-URL을 저장하고 각 메뉴에 name을 지정하여
+URL을 저장하고 각 메뉴에 name을 지정하여 <br>
 URL이 name을 포함하고 있는 경우 스타일 클래스를 추가
 
-🎃 ### 필요한 개념
-includes() : 매개변수를 포함하고 있는 경우 true
+### 🎃 필요한 개념
+includes() : 매개변수를 포함하고 있는 경우 true <br>
 포함하지 않는 경우 false를 반환
 
 ⛏ 예제( point.html + point.js )
