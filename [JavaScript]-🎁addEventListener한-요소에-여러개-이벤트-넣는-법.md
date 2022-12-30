@@ -27,14 +27,14 @@
 ```
 
 <방법3> `이벤트 객체 방식`: ie8 이하 버전에서는 이벤트 객체를 핸들러의 인자가 아니라 전역객체의 event 프로퍼티로 제공하기 때문에 문제가 발생하며, target 프로퍼티도 지원하지 않아 추천하지 않는 방식
-```
+```html
 <input type="checkbox" value="button" class="check"/>
 <script>
     document.querySelector(.check).onclick = function(event){ 
   	...ie8이후 버전에서는 event.target.value 사용할 수 있음
   }
 </script>
-```
+```html
 ✨<방법4> `addEventListener 방식`✨
 (하나의 이벤트 대상에 복수의 동일 이벤트 타입 리스너를 등록가능)
 ```
