@@ -5,7 +5,7 @@
 1. 여기 선택지들이 있다!
 ```html
 <ul class="select_list">
-	<li class="select_item">1</li>
+    <li class="select_item">1</li>
     <li class="select_item">2</li>
     <li class="select_item">3</li>
     <li class="select_item">4</li>
