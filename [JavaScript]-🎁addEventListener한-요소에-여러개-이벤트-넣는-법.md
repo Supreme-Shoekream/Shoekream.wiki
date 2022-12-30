@@ -88,6 +88,9 @@ document.querySelector('#bid_input').addEventListener('blur', e=>{...})
 <input type="number" maxlength="10" placeholder="희망가 입력" 
        autocomplete="off" id="bid_input" style="display:none">
 <script>
+pricebox = document.querySelector('.instant_group .price_now');
+errormsg = document.querySelector('.price_warning')
+price_now = 540000; //서버에서 가져옴(즉시구매가)
 //input: input/textarea요소 값이 변경될 때
 document.querySelector('#bid_input').addEventListener('input', e=>{
     let str_price=e.target.value;
