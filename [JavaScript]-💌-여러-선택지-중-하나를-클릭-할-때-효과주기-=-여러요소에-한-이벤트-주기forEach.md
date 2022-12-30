@@ -80,3 +80,23 @@ $(this).addClass("active");//그 요소에게 효과주고
 $("#next").css("display","block")//버튼도 보이게 만들어준다.
 }); 
 ```
+
+## 방법3 jquery has이용
+### 예제
+```buy.html js
+<div class="deadline_tab"><a class="btn outlinegrey medium"> 1일 </a><a
+    class="btn outlinegrey medium"> 3일 </a><a class="btn outlinegrey medium"> 7일
+    </a><a class="btn outlinegrey medium is_active"> 30일 </a>
+    <a class="btn outlinegrey medium"> 60일 </a>
+</div>
+<script>
+// 마감기한 버튼 클릭
+$(document).on('click', '.deadline_tab a', function(){
+  if($(".deadline_tab a").has('.is_active')){
+    // is_active 클래스가 존재하면 length 값은 1이상이 됨. -> true
+    $(".deadline_tab a").removeClass("is_active");
+    }
+  this.className+=" is_active";
+});
+</script>
+```
