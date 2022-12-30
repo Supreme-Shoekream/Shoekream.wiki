@@ -105,10 +105,7 @@ document.querySelector('#bid_input').addEventListener('input', e=>{
         pricebox.classList.remove('has_danger')
         errormsg.style.display="none"
     }
-    if((str_price >= 30000) && (str_price%1000==0) 
-  		&&(price_now > str_price)){
-        $(".step-1 .btn_confirm a").removeClass("disabled")
-    }
+    
 });
 //blur: 요소에 포커스가 벗어났을 때 이벤트 발생
 document.querySelector('#bid_input').addEventListener('blur', e=>{
@@ -134,6 +131,11 @@ document.querySelector('#bid_input').addEventListener('blur', e=>{
         $(".step-1 .btn_confirm a").html("즉시 구매 계속");
         $(".step-1 .btn_confirm a").removeClass("disabled")
     }
+    //1000단위 버림은 같이 일어나기 때문에 뺀다 => 그래야 한번 focusout 되었을때 한번에 처리됨
+    if((str_price >= 30000) &&(price_now > str_price)){
+        $(".step-1 .btn_confirm a").removeClass("disabled")
+    }
+
 })
 </script>     
 ```
