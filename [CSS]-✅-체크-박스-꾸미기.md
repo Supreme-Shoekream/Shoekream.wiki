@@ -45,13 +45,13 @@ input[class="check"]:checked + label {
 ```
 ```HTML
 <input type="checkbox" name="check" id="input0" class="check">
-<label class="check_label"></label>
+<label class="check_label" for="input0"></label>
 <input type="checkbox" name="check" id="input1" class="check">
-<label class="check_label"></label>
+<label class="check_label" for="input1"></label>
 <input type="checkbox" name="check" id="input2" class="check">
-<label class="check_label"></label>
+<label class="check_label" for="input2"></label>
 <input type="checkbox" name="check" id="input3" class="check">
-<label class="check_label"></label>
+<label class="check_label" for="input3"></label>
 
 ```
 
