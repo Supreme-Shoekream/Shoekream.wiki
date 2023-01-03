@@ -47,7 +47,7 @@ server:
 <link rel="stylesheet" href="/css/layer/layer_auth_policy.css">
 <link rel="stylesheet" href="/css/fragment/footer.css">
 ```
-### 이제 컨트롤러에 이름을 등록해줍니다.
+### step7. 이제 컨트롤러에 이름을 등록해줍니다.
 ```java
 @GetMapping(path="buyselect")   //http://localhost:8889/buyselect
 public ModelAndView buyselect(){ //이름은 비슷하게 설정해주세요!
