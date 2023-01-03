@@ -56,7 +56,7 @@ public ModelAndView buyselect(){ //이름은 비슷하게 설정해주세요!
 ```
 
 ### 예제(buyselect.html)
-```
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -174,8 +174,8 @@ public ModelAndView buyselect(){ //이름은 비슷하게 설정해주세요!
 <script type="text/javascript" src="/js/buy/buySelect.js"></script>
 </html>
 ```
-java
-```java(pageController)
+java(pageController)
+```java
 package com.supreme.shoekream.controller.page;
 
 import org.springframework.stereotype.Controller;
