@@ -25,7 +25,7 @@ public class Admin extends BaseEntity implements Auditable {    //regDate update
 }
 ```
 ### Step1. AdminUserApiRequest, AdminUserApiResponse 만들기 
-request에는 입력받는데이터를 적고, response는 보낼데이터로 테이블에 있는 모든 내용을 적으시면 됩니다!
+request에는 입력받는데이터를 적고, response는 보낼데이터로 테이블에 있는 모든 내용을 적으시면 됩니다!<br>
 **request**
 ```java
 @NoArgsConstructor
@@ -56,7 +56,7 @@ public class AdminApiResponse {
 }
 
 ```
-### step2. CRUD controller 추상클래스와 interface를 적용하여 APIcontroller 만들기 + 컨트롤러 부분에 create 추가하기
+### step2. CRUD controller 추상클래스와 interface를 적용하여 APIcontroller 만들기 + 컨트롤러 부분에 create 추가하기<br>
 
 
 **AdminApiController**
@@ -106,9 +106,9 @@ public class AdminApiLogicService extends BaseService<AdminApiRequest, AdminApiR
 ```
 
 ### step4. repository만들기 
--  DB에 저장하는용도
-- 일단 만들어 놓고 나중에 쿼리메소드를 사용해야할때 추가 작성하는 곳입니다.
-ex) 로그인시 id and pw 조건을 적고싶을때, 검색할때 containing을 적을 때
+-  DB에 저장하는용도<br>
+- 일단 만들어 놓고 나중에 쿼리메소드를 사용해야할때 추가 작성하는 곳입니다.<br>
+ex) 로그인시 id and pw 조건을 적고싶을때, 검색할때 containing을 적을 때<br>
 **adminrepository**
 ```java
 @Repository
