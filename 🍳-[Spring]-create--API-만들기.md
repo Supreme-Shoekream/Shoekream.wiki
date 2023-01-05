@@ -2,7 +2,7 @@
 ## 🍳 create 적용해보기
 ### 예제) 회원가입 
 ### step0. 해당 테이블에 대해 entity 작성
-- 테이블 자체라고 보시면 됩니다.
+- 테이블 자체라고 보시면 됩니다. <br>
 ❗❗❗extends BaseEntity implements Auditable은 createdAt modifiedAt 이 있을경우만 써주세요❗❗❗
 ```java
 @Entity             //DB에 만들 테이블임!
