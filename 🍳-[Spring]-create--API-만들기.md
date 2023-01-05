@@ -124,8 +124,7 @@ public class AdminApiLogicService extends BaseService<AdminApiRequest, AdminApiR
 ```
 
 
----------------
-😊😊수정중입니다!!
+
 ### step5. HTML 준비하기
 adminpage > register.html
 ```html
