@@ -5,7 +5,7 @@ implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
 ### 코드 추가하기
 ##### 해당 코드를 선언하여 사용   
 <html lang="ko" xmlns:th="http://www.thymeleaf.org"   
-
+<hr>
 # Thymeleaf 문법
 ### th:text
 ### th:fragment
