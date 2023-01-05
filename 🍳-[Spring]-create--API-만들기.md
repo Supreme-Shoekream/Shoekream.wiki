@@ -118,9 +118,14 @@ public interface AdminRepository extends JpaRepository<Admin, Long>{
 ```
 ---------------
 😊😊수정중입니다!!
+### step5. HTML 준비하기
 
-6. 자바스크립트 만들기
-
+### step6. 자바스크립트 만들기
+#### 1. 이벤트를 줄 DOM객체 잡아 addEventListener을 해준다. btn.addEventListener(조건,함수)
+#### 2. input 요소를 const로 저장한다.
+#### 3. fetch에 데이터를 담아 서버로 전송!
+#### 4. 성공/실패에 따라 결과물을 달라지게 해준다.
+```
 window.onload = function (){                             //문서 불러오는 시점에서 실행
     const btn = document.getElementById('registBtn');   
     btn.addEventListener('click',sendit);                //클릭시 sendit 함수
@@ -176,3 +181,4 @@ fetch('http://localhost:9988/api/admin', {                      // URL 부분
             return;
         });
 }
+```
