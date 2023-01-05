@@ -373,3 +373,45 @@ document.querySelectorAll('#hp_input').forEach((item) =>{
     })
 });
 ```
+
+### 이거 복사 붙여넣기해서 ❗ 부분만 수정해서 쓰시면 될것같아요
+```
+window.onload = function(){
+    const btn = document.querySelector('❗.btn_save');
+    btn.addEventListener('click',sendit);
+}
+function sendit() {
+    //request로 필요한 DOM 객체 선택
+    ❗const adminid = document.getElementById('id_input');
+    ❗const adminpw = document.getElementById('password_input');
+    ❗const name = document.getElementById('name_input')
+    ❗const hp = document.getElementById('hp_input')
+
+    fetch(❗'http://localhost:8889/api/admin', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            //우리가 만든데이터
+            "transaction_time":`${new Date()}`,
+            "resultCode":"ok",
+            "description":"정상",
+            "data":{
+                ❗"adminid":`${adminid.value}`,
+                ❗"adminpw":`${adminpw.value}`,
+                ❗"name":`${name.value}`,
+                ❗"hp":`${hp.value}`
+            }
+        }),
+    })
+        .then((res) => {
+            ❗location.href='/admin';
+            return; //리턴을 걸어서 진행하는 것을 막는다!
+        })
+        .then((data) => {
+            console.log(data);
+            return;
+        })
+        .catch((err)=>{
+            alert(err);
+        })
+```
