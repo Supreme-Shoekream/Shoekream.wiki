@@ -57,7 +57,17 @@ public class AdminApiResponse {
 }
 
 ```
-### step2. CRUD controller 추상클래스와 interface를 적용하여 APIcontroller 만들기 + 컨트롤러 부분에 create 추가하기<br>
+### step2. repository만들기 
+-  DB에 저장하는용도<br>
+- 일단 만들어 놓고 나중에 쿼리메소드를 사용해야할때 추가 작성하는 곳입니다.<br>
+ex) 로그인시 id and pw 조건을 적고싶을때, 검색할때 containing을 적을 때<br>
+**adminrepository**
+```java
+@Repository
+public interface AdminRepository extends JpaRepository<Admin, Long>{
+}
+```
+### step3. CRUD controller 추상클래스와 interface를 적용하여 APIcontroller 만들기 + 컨트롤러 부분에 create 추가하기<br>
 
 
 **AdminApiController**
@@ -82,7 +92,7 @@ public class AdminApiLogicService extends BaseService<AdminApiRequest, AdminApiR
     }
 }
 ```
-### step3. AdminUserApiLogicService 만들기 
+### step4. AdminUserApiLogicService 만들기 
 -로직을 구현해 repository에 전달해 저장하도록 돕고 contoroller에 성공여부를 알려주는 용도
 ```java
 @Service
@@ -106,16 +116,7 @@ public class AdminApiLogicService extends BaseService<AdminApiRequest, AdminApiR
 }
 ```
 
-### step4. repository만들기 
--  DB에 저장하는용도<br>
-- 일단 만들어 놓고 나중에 쿼리메소드를 사용해야할때 추가 작성하는 곳입니다.<br>
-ex) 로그인시 id and pw 조건을 적고싶을때, 검색할때 containing을 적을 때<br>
-**adminrepository**
-```java
-@Repository
-public interface AdminRepository extends JpaRepository<Admin, Long>{
-}
-```
+
 ---------------
 😊😊수정중입니다!!
 ### step5. HTML 준비하기
