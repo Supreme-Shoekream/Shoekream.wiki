@@ -15,7 +15,7 @@
 
 ## Controller
 
-
+```
 @RequestMapping("list")
 @Controller
 @RequiredArgsConstructor
@@ -29,10 +29,10 @@ public class MovieController {
         return "movieList";
     }
 }
-
+```
 
 ## Service
-
+```
 @Service
 @RequiredArgsConstructor
 @Transactional
@@ -46,14 +46,14 @@ public class MovieService {
     }
 }
 
-
+```
 ***
 
 
 ## 참고
 
-+) thymeleaf 넣어주기
-
++) ThymeleafConfig 넣어주기
+```
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.context.properties.ConfigurationProperties;
@@ -86,8 +86,8 @@ public class ThymeleafConfig {
     }
 }
 
+```
 
-***
 
 
 # +) main에 추가
