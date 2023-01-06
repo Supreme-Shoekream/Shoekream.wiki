@@ -145,16 +145,7 @@ $(function(){
       <th>regdate</th>
     </tr>
   </thead>
-  <tfoot>
-    <tr>
-      <th>번호</th>
-      <th>아이디</th>
-      <th>이름</th>
-      <th>핸드폰</th>
-      <th>이메일</th>
-      <th>등록날짜</th>
-    </tr>
-  </tfoot>
+
   <tbody id="itemList">
     <tr class="bg-pink" v-for="dto in itemList">
       <th scope="row">{{dto.id}}</th>
