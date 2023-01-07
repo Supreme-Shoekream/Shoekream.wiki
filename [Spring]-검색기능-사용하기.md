@@ -1,1 +1,0 @@
-![](C:\Users\rlaeh\Documents\반디카메라\Cap 2023-01-07 12-02-25-880.png)
