@@ -1,5 +1,5 @@
 ```
-debug: false  # true로 하면 오류가 났을 때 배포상태라면 보안상 취약해짐 모든
+debug: false  # true로 하면 오류가 났을 때 배포상태라면 보안상 취약해짐
 management.endpoints.web.exposure.include: "*" # spring-boot-actuator 엔드포인트 설정
 
 logging:
