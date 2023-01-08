@@ -43,6 +43,8 @@ public class Product {
     @JoinColumn(name="brand_name", referencedColumn="name")
     private Brand brand;
 ```
-이렇게 되면 테이블에는 아래와 같이 들어간다고 생각하시면 됩니다!
+이렇게 되면 테이블에는 아래와 같이 들어간다고 생각하시면 됩니다!   
+```
          idx | brand_name |
          1   |   nike     |
+```
