@@ -50,6 +50,6 @@ public class Product {
 ```
 만약에 아무것도 안쓰고 @JoinColumn만 쓴다면 기본값이 들어가겠죠?
 ```
-         idx | brand_idx |
-         1   |     3     |
+         idx | brand_idx |   -- 기본값 : 대상테이블_Primary key 컬럼명
+         1   |     3     |   -- brand의 Primary key인 idx
 ```
