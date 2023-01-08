@@ -10,7 +10,7 @@
 ### th:text
     * JSP의 EL 표현식인 ${}와 마찬가지로 타임리프도 ${} 표현식을 사용해서 컨트롤러에서 전달받은 데이터에 접근
     * 해당 속성은 일반적인 텍스트 형식으로 화면에 출력
-    * th:text="${attributeName}" -> controller에서 모델맵으로 저장한 attributeName사용
+       th:text="${attributeName}" -> controller에서 모델맵으로 저장한 attributeName사용
         <attr sel=".name" th:text="${address.name}"/>
 ### th:fragment
     * 공통되는 사용되는 레이아웃을 분리해 최소화 하여 사용
