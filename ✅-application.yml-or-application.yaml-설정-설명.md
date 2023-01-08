@@ -10,9 +10,9 @@ logging:
 
 spring:
   datasource:
-    url: jdbc:mysql://localhost:3306/aidev
+    url: jdbc:mysql://localhost:3306/DB이름
     username: root
-    password: wndms3124
+    password: 비밀번호
     driver-class-name: com.mysql.cj.jdbc.Driver   # DB설정
   jpa:
     defer-datasource-initialization: true   # data.sql가 실행되기를 원한다면
