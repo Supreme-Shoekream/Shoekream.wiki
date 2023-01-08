@@ -45,6 +45,11 @@ public class Product {
 ```
 이렇게 되면 테이블에는 아래와 같이 들어간다고 생각하시면 됩니다!   
 ```
-         idx | brand_name |
-         1   |   nike     |
+         idx | brand_name |  -- 내가 정한이름
+         1   |   nike     |  -- 예시(name을 foreign key로 설정) 
+```
+만약에 아무것도 안쓰고 @JoinColumn만 쓴다면 기본값이 들어가겠죠?
+```
+         idx | brand_idx |
+         1   |     3     |
 ```
