@@ -13,12 +13,12 @@
 ## ✅ @JoinColumn과 연관관계의 주인 (mappedBy)
 [잘 정리 되어있는 글](https://ttl-blog.tistory.com/126)   
 ### @JoinColumn(name="", referencedColumnName="")   
-#### name - 원하는 이름을 마음대로 설정 가능
-들어갈 내용: **"테이블에 들어갈 컬럼명"**   
-기본값: **필드명_[참조하는테이블의 기본 키 컬럼명]**
+>#### name - 원하는 이름을 마음대로 설정 가능
+>들어갈 내용: **"테이블에 들어갈 컬럼명"**   
+>기본값: **필드명_[참조하는테이블의 기본 키 컬럼명]**
 #### referencedColumnName - 정확한 값을 넣지 않으면 예외 발생
-들어갈 내용: **대상 테이블의 참조하는 컬럼명**
-기본값: **참조하는 테이블의 기본 키 컬럼명**
+>들어갈 내용: **대상 테이블의 참조하는 컬럼명**
+>기본값: **참조하는 테이블의 기본 키 컬럼명**
 #### foreignkey: 외래 키 제약조건을 직접 지정할 때 사용하며, 테이블을 생성할 때만 사용한다.
 #### unique,nullable,insertable, updateable, columnDefinition, table 설정 가능
 #### 우리코드 예시
