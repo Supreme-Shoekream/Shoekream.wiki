@@ -12,15 +12,19 @@
 
 ## ✅ @JoinColumn과 연관관계의 주인 (mappedBy)
 [잘 정리 되어있는 글](https://ttl-blog.tistory.com/126)   
-### @JoinColumn(name="", referencedColumnName="")   
+>### @JoinColumn(name="", referencedColumnName="")   
 >#### name - 원하는 이름을 마음대로 설정 가능
 >들어갈 내용: **"테이블에 들어갈 컬럼명"**   
 >기본값: **필드명_[참조하는테이블의 기본 키 컬럼명]**
-#### referencedColumnName - 정확한 값을 넣지 않으면 예외 발생
+
+>#### referencedColumnName - 정확한 값을 넣지 않으면 예외 발생
 >들어갈 내용: **대상 테이블의 참조하는 컬럼명**
 >기본값: **참조하는 테이블의 기본 키 컬럼명**
+
 #### foreignkey: 외래 키 제약조건을 직접 지정할 때 사용하며, 테이블을 생성할 때만 사용한다.
+
 #### unique,nullable,insertable, updateable, columnDefinition, table 설정 가능
+
 #### 우리코드 예시
 ```
 public class Brand {
@@ -50,6 +54,10 @@ public class Product {
 ```
 만약에 아무것도 안쓰고 @JoinColumn만 쓴다면 기본값이 들어가겠죠?
 ```
-         idx | brand_idx |   -- 기본값 : 대상테이블_Primary key 컬럼명
+         idx | brand_idx |   -- 기본값 : 필드명_참조하는테이블 Primary key 컬럼명
          1   |     3     |   -- brand의 Primary key인 idx
 ```
+저희는 안전하게 모두 작성을 해준겁니다!
+
+## 연관관계 주인
+
