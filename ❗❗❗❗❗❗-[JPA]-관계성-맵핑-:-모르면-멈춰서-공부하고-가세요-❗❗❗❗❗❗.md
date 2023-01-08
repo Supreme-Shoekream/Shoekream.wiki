@@ -28,11 +28,6 @@ public class Brand {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idx;                   // 번호
     private String name;                // 브랜드명
-    private Long totalConclusion;      // 총 거래체결 수
-    private String modifiedBy;           // 수정한 관리자
-    private LocalDateTime modifiedAt;  // 수정 날짜
-    private String createdBy;           // 작성자
-    private LocalDateTime createdAt;     // 등록날짜
 
     @ToString.Exclude
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "brand", cascade = CascadeType.ALL)
@@ -44,22 +39,10 @@ public class Product {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idx; // 번호
 
-    private String name; // 상품명
-    private String nameKor; // 상품명(한글)
-    private String img; // 상품 이미지 주소
-
     @ManyToOne
-    @JoinColumn(name="brand_idx")
+    @JoinColumn(name="brand_name", referencedColumn="name")
     private Brand brand;
-
-    private String size; // 사이즈
-    private String category; // 카테고리
-    private Long wishCount; // 관심상품수
-    private String modelNum; // 모델번호
-    private String releaseDate; // 출시일
-    private String color; // 컬러
-    private String firstPrice; // 발매가
-    @OneToMany(fetch = FetchType.LAZY, mappedBy = "product", cascade = CascadeType.ALL)
-    @ToString.Exclude
-    private List<Conclusion> conclusions;
 ```
+이렇게 되면 테이블에는 아래와 같이 들어간다고 생각하시면 됩니다!
+         idx | brand_name |
+         1   |   nike     |
