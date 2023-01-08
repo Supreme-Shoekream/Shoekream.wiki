@@ -24,9 +24,11 @@ Map 안에 내용 삭제 // Map.remove(key);
 Class HashMap<Object, object>
 
 예시1)
+
 ![aaaa](https://user-images.githubusercontent.com/117071413/211224631-b74384a2-b0c3-4d5e-9e6b-ef4d82ff4b93.png)
 
 예시2)
+
 ![bbbb](https://user-images.githubusercontent.com/117071413/211224753-10c3658c-5bab-4afc-b7b7-59f00a970861.png)
 
 
