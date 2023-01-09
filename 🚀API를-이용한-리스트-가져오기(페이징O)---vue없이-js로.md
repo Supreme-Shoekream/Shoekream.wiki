@@ -150,40 +150,13 @@ public class Pagination {
 	총 {{totalPages}}페이지 중 {{currentPage}}페이지
 </div>
 ```
-#### 테이블
+#### HTML 테이블 = innerHTML로 대체되기때문에 안에 내용은 영향을 받지 않습니다!
 ```
-<table class="data-table table stripe hover nowrap">
-  <thead>
-    <tr>
-      <th>idx</th>
-      <th>ID</th>
-      <th>name</th>
-      <th>Hp</th>
-      <th>email</th>
-      <th>regdate</th>
-    </tr>
-  </thead>
-  <tfoot>
-    <tr>
-      <th>번호</th>
-      <th>아이디</th>
-      <th>이름</th>
-      <th>핸드폰</th>
-      <th>이메일</th>
-      <th>등록날짜</th>
-    </tr>
-  </tfoot>
-  <tbody id="itemList">
-    <tr class="bg-pink" v-for="dto in itemList">
-      <th scope="row">{{dto.id}}</th>
-      <td>{{dto.userid}}</td>
-      <td>{{dto.name}}</td>
-      <td>{{dto.email}}</td>
-      <td>{{dto.hp}}</td>
-      <td>{{dto.regDate}}</td>
-    </tr>
-  </tbody>
-  </table>
+<tbody id="itemList">
+            <tr class="bg-pink">
+              
+            </tr>
+            </tbody>
 ```
 
 
