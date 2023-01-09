@@ -224,4 +224,29 @@ public class AdminUserApiLogicService extends BaseService<AdminUserApiRequest, A
     }
 }
 ```
+## 스크립트에서 세션 가져온 모습
+```
+ <script>
 
+        window.addEventListener('load', function() {
+            var allElements = document.getElementsByTagName('*');
+            Array.prototype.forEach.call(allElements, function(el) {
+                var includePath = el.dataset.includePath;
+                if (includePath) {
+                    var xhttp = new XMLHttpRequest();
+                    xhttp.onreadystatechange = function () {
+                        if (this.readyState == 4 && this.status == 200) {
+                            el.outerHTML = this.responseText;
+                        }
+                    };
+                    xhttp.open('GET', includePath, true);
+                    xhttp.send();
+                }
+            });
+        });
+
+    </script>
+```
+## HTML [form]으로 보냄
+```
+```
