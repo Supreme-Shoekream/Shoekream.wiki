@@ -224,7 +224,7 @@ public class AdminUserApiLogicService extends BaseService<AdminUserApiRequest, A
     }
 }
 ```
-## 스크립트에서 세션 가져온 모습
+## HTML [form]으로 보냄
 ```
 <form method="post" action="/loginOk" id="frm">
 <div class="input-group custom">
@@ -258,17 +258,10 @@ public class AdminUserApiLogicService extends BaseService<AdminUserApiRequest, A
 <div class="row">
 <div class="col-sm-12">
 	<div class="input-group mb-0">
-		<a
-			class="btn btn-primary btn-lg btn-block"
-
-			id="loginBtn"
-			>Sign In</a>
+		<a class="btn btn-primary btn-lg btn-block" id="loginBtn">Sign In</a>
 	</div>
 
 </div>
 </div>
 </form>
-```
-## HTML [form]으로 보냄
-```
 ```
