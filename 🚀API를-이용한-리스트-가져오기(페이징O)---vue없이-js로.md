@@ -49,8 +49,8 @@ public class Pagination {
 
 }
 ```
-### JavaScript
-#### 
+### JavaScript 
+#### ✅✅✅` `백쿼트로 묶인 부분을 반복하는 거라서 중간에 주석같은 거 넣으시면 안되요
 ```javascript
 (async function() {
     searchStart(0);
