@@ -415,3 +415,161 @@ function sendit() {
             alert(err);
         })
 ```
+-------------
+## READ: 단일조회👀👀👀👀👀👀👀
+### Service
+```java
+public Header<AdminApiResponse> read(Long idx) {
+        return adminRepository.findById(idx).map(admins -> response(admins))
+                .map(Header::OK).orElseGet(()->Header.ERROR("데이터 없음"));
+    }
+```
+### Controller
+```java
+    @GetMapping("{idx}")     //http://localhost:8888/api/admin/{id} (get)
+    public Header<AdminApiResponse> read(@PathVariable(name="idx") Long id) {
+        return adminApiLogicService.read(id);
+    }
+```
+### javascript
+```java
+function pop_admin_view(idx){
+
+    fetch('http://localhost:8889/api/admin/'+idx)
+        .then((response) => response.json())
+        .then((data) => {
+            console.log(data)
+            console.log(data.data.adminid)
+            document.querySelector(".adminid").innerHTML=data.data.adminid;
+            document.querySelector(".status").innerHTML=data.data.status;
+            document.querySelector(".name").innerHTML=data.data.name;
+            document.querySelector(".hp").innerHTML=data.data.hp;
+        })
+    //미리 내용 채우고나서
+    document.querySelector(".layer_admin_view").style.display = "block";
+}
+function close_admin_view(){
+    document.querySelector(".layer_admin_view").style.display = "none";
+}
+```
+--------
+## 수정 update✅✅✅
+```java
+public Header<AdminApiResponse> update(Header<AdminApiRequest> request) {
+        AdminApiRequest adminApiRequest = request.getData();
+        Optional<Admin> admins = adminRepository.findByAdminid(adminApiRequest.getAdminid());
+        return admins.map(
+                        admin -> {
+                            admin.setName(adminApiRequest.getName());
+                            admin.setHp(adminApiRequest.getHp());
+                            return admin;
+                        }).map(admin -> adminRepository.save(admin))
+                .map(admin -> response(admin))
+                .map(Header::OK)
+                .orElseGet(()->Header.ERROR("데이터 없음")
+                );
+    }
+```
+### controller: putMapping을 해줍니다
+```java
+@PutMapping("")     //http://localhost:8888/api/admin/ (put)
+    public Header<AdminApiResponse> update(@RequestBody Header<AdminApiRequest> request) {
+        return adminApiLogicService.update(request);
+    }```
+```javascript
+function pop_admin_edit(idx){
+    document.querySelector(".layer_admin_edit").style.display = "block";
+    //adminid를 찍어줘야함
+    const adminid2 =document.getElementById('adminid_edit')
+    fetch('http://localhost:8889/api/admin/'+idx)
+        .then((response) => response.json())
+        .then((data) => {
+            adminid2.innerHTML=data.data.adminid;
+        })
+    const btn_edit = document.querySelector('.btn_edit');
+    btn_edit.addEventListener('click',()=>{
+        sendedit(idx)
+    });
+}
+function sendedit(idx) {
+    //request로 필요한 DOM 객체 선택
+    const adminid2 =document.getElementById('adminid_edit')
+    const adminpw2 = document.getElementById('password_edit');
+    const name2 = document.getElementById('name_edit')
+    const hp2 = document.getElementById('hp_edit')
+
+    fetch('http://localhost:8889/api/admin', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            //우리가 만든데이터
+            "transaction_time":`${new Date()}`,
+            "resultCode":"ok",
+            "description":"정상",
+            "data":{
+                "adminid" : adminid2.innerHTML,
+                "adminpw":`${adminpw2.value}`,
+                "name":`${name2.value}`,
+                "hp":`${hp2.value}`
+            }
+        }),
+    })
+        .then((res) => {
+            alert('수정성공')
+            location.href='/admin/admin';
+            return;
+        })
+        .then((data) => {
+            console.log(data);
+            return;
+        })
+        .catch((err)=>{
+            alert(err);
+        })
+}
+```
+## Delete 삭제하기 ❗❗❌❌❌❗❗❌❌❌
+### Service
+```
+ public Header delete(Long idx) {
+        Optional<Admin> admins = adminRepository.findById(idx);
+        return admins.map(admin->{
+            adminRepository.delete(admin);
+            return Header.OK();
+        }).orElseGet(()->Header.ERROR("데이터 없음"));
+    }
+```
+### Controller
+```java
+    @DeleteMapping("{idx}")  //http://localhost:8888/api/admin/{idx} (delete)
+    public Header<AdminApiResponse> delete(@PathVariable(name="idx") Long idx) {
+        return adminApiLogicService.delete(idx);
+    }
+```
+### Js
+```
+function pop_admin_delete(idx){
+    document.querySelector(".layer_admin_delete").style.display = "block";
+    const btn_delete = document.querySelector('.btn_delete');
+    btn_delete.addEventListener('click',()=>{
+        admindelete(idx)
+    });
+}
+function admindelete(idx){
+    fetch('http://localhost:8889/api/admin/'+idx, {
+        method: "DELETE",
+
+    })
+        .then((res) => {
+            alert('삭제 완료')
+            location.href='/admin/admin';
+            return;
+        })
+        .then((data) => {
+            console.log(data);
+            return;
+        })
+        .catch((err)=>{
+            alert(err);
+        })
+}```
