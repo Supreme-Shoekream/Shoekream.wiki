@@ -21,7 +21,7 @@
 ### th:value
     * 엘리먼트들의 value값을 지정한다.
         <input type="text" th:value="${data.idx}"/>
-        <attr sel=".name" th:value="${data.idx}"
+        <attr sel=".name" th:value="${data.idx}"/>
 ### th:href
     * a태그와 같이 특정 위치로 이동
         <a th:href="@{/my/address}">
