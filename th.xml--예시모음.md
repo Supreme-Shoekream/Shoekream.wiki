@@ -29,8 +29,8 @@ th:selected="${param.searchType != null && (param.searchType.toString == searchT
 ```
 ${param.searchValue}
 ```
-7.링크      
-1)오름차순내림차순왔다갔다!
+7.a태그 href 
+7-1)오름차순내림차순왔다갔다!
 ```
 th:text="'제목'" th:href="@{/articles(
                     page=${articles.number},
@@ -39,7 +39,7 @@ th:text="'제목'" th:href="@{/articles(
                     searchValue=${param.searchValue}
                 )}"
 ```
- 2) 이동
+7-2) 이동
 ```
 th:href="@{'/articles/'+${article.id}}
 th:href="@{'/buy/'+${product.data.idx}}"
