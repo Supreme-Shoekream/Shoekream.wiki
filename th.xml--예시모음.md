@@ -12,7 +12,7 @@ th:method="get"
 3.반복
 반복 바로 위태그에 remove  반복 시작요소에 each
 ```
-.th:remove="all-but-first"
+th:remove="all-but-first"
 th:each="searchType : ${searchTypes}" 
 ```
 4.입력
