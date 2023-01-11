@@ -39,7 +39,7 @@ th:text="'제목'" th:href="@{/articles(
                     searchValue=${param.searchValue}
                 )}"
 ```
-2) 이동
+ 2) 이동
 ```
 th:href="@{'/articles/'+${article.id}}
 th:href="@{'/buy/'+${product.data.idx}}"
