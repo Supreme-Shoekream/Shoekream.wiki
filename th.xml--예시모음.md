@@ -29,7 +29,7 @@ th:selected="${param.searchType != null && (param.searchType.toString == searchT
 ```
 ${param.searchValue}
 ```
-7.링크
+7.링크      
 1)오름차순내림차순왔다갔다!
 ```
 th:text="'제목'" th:href="@{/articles(
