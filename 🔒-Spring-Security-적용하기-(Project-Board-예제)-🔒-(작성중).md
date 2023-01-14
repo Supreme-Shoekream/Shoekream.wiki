@@ -201,7 +201,7 @@ public record BoardPrincipal(
     }
 
 ```
-### JPAConfig
+### 🎻 JPAConfig
 #### 설정 전 모습
 초반에 auditorAware설정을 통해서 사용자 데이터를 임의로 설정
 ```java
@@ -233,7 +233,7 @@ public class JpaConfig {
 * SecurityConetxt에서 Authentication 정보를 가져오면서 로그인이 되었는지를 확인하는 과정을 거친 뒤 에 로그인 정보인 Principal을 가져오게 된다.
 *  BoardPrincipal을 만든 이유!! 여기서 username을 가져오면서 정보를 리턴!
 
-### DataRestConfig
+### ⚙ DataRestConfig
 * data rest 기본 설정은 id를 감추는 것인데, 회원 계정에 한해서 userId가 노출되게 함 
 * 타임리프에 id를 찍어주기 위해 사용!
 ```java
@@ -248,7 +248,7 @@ public class DataRestConfig {
 }
 ```
 
-### 인증이 필요한 곳에는 @AuthenticationPrincipal BoardPrincipal boardPrincipal 매개변수를 추가한다!
+### 🎄 컨트롤러: 인증이 필요한 곳에는 @AuthenticationPrincipal BoardPrincipal boardPrincipal 매개변수를 추가한다!
 (ex)ArticleController
 ```java
 @PostMapping("/{articleId}/delete")
@@ -277,7 +277,30 @@ public class DataRestConfig {
         return "redirect:/articles";
     }
 ```
-(ex)Service
+(ex)ArticleCommentController
+```java
+ @PostMapping("/new")
+    public String postNewArticleComment(ArticleCommentRequest articleCommentRequest,
+                                        Long articleId,
+                                        @AuthenticationPrincipal BoardPrincipal boardPrincipal
+                                        ) {
+        articleCommentService.saveArticleComment(articleCommentRequest.toDto(boardPrincipal.toDto()));
+        return "redirect:/articles/" + articleCommentRequest.articleId();
+    }
+
+    @PostMapping("/{commentId}/delete")
+    public String deleteArticleComment(@PathVariable Long commentId,
+                                       Long articleId,
+                                       @AuthenticationPrincipal BoardPrincipal boardPrincipal
+    ){
+        articleCommentService.deleteArticleComment(commentId, boardPrincipal.username());
+
+        
+        return "redirect:/articles/" + articleId ;
+    }
+```
+### 🎁 서비스: 수정과 삭제 관련 내용을 수정
+(ex)ArticleService
 updateArticle을 보면 파라미터가 articleId, ArticleDto만 있지 유저의 정보는 추가되어있지 않은 모습이다. 따라서 작성된 게시글 작성자의 id와 인증된 사용자의 id가 같은 경우에만 수정을 할수 있어야 한다.
 ```java
  public void updateArticle(Long articleId,ArticleDto dto) {
@@ -299,4 +322,12 @@ updateArticle을 보면 파라미터가 articleId, ArticleDto만 있지 유저�
         }
     }
 ```
+(ex)ArticleCommentService
+```java
+public void deleteArticleComment(Long articleCommentId, String userId){
+        articleCommentRepository.deleteByIdAndUserAccount_UserId(articleCommentId,userId);
+    }
+```
 
+### 출처
+[게시판-만들기-인증-기능-구현](https://velog.io/@jhs000123/%EA%B2%8C%EC%8B%9C%ED%8C%90-%EB%A7%8C%EB%93%A4%EA%B8%B0-%EC%9D%B8%EC%A6%9D-%EA%B8%B0%EB%8A%A5-%EA%B5%AC%ED%98%84)
