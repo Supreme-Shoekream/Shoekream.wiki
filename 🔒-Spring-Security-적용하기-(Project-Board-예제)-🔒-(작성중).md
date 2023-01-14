@@ -348,5 +348,63 @@ public void deleteArticleComment(Long articleCommentId, String userId){
     <attr sel="#logout" sec:authorize="isAuthenticated()" th:href="@{/logout}"/>
 </thlogic>
 ```
+
+### 로그인 시도
+로그인으로 들어가서 유저 계정과 비밀번호를 입력해 들어가면 에러가 난다.
+![image](https://user-images.githubusercontent.com/114373450/212474872-7c13a354-60f6-4b2b-8ae5-0ceb05d10dab.png)<br>
+데이터 암호화 때문에 PasswordEncoder에 id가 null로 나타났다.   
+테스트 단계에서는 data.sql에 {noop}를 붙여준다. 그래서 비밀번호가 그대로 보여지게 설정한다. -> 로그인 성공!
+
+
+### index.th.xml
+로그인이 되어있는 경우에만 글을 쓸수 있도록 게시판 페이지의 글쓰기 버튼을 인증 여부에 따라 나타나거나 사라지게 설정
+```xml
+<attr sel="#write-article" sec:authorize="isAuthenticated()" th:href="@{/articles/form}"></attr>
+```
+
+### detail.th.xml
+게시글 페이지의 수정과 삭제버튼은 게시글 작성자와 인증 사용자가 같은 경우에만 나타나게 설정해서 다른 사람들이 수정,삭제를 할수 없게 설정
+```xml
+<attr sel="#article-buttons" th:if="${#authorization.expression('isAuthenticated()')} and *{userId} == ${#authentication.name}">
+<attr sel="#delete-article-form" th:action="'/articles/' + *{id} + '/delete'" th:method="post">
+<attr sel="#update-article" th:href="'/articles/' + *{id} + '/form'" />
+</attr>
+...
+
+<attr sel="div/small/time" th:datetime="${articleComment.createdAt}"
+th:text="${#temporals.format(articleComment.createdAt, 'yyyy-MM-dd HH:mm:ss')}"/>
+<attr sel="div/p" th:text="${articleComment.content}"/>
+<attr sel="button" th:if="${#authorization.expression('isAuthenticated()')} and ${articleComment.userId} == ${#authentication.name}" />
+```
+### 수정기능 오류 해결
+userAccount 도메인에서 equals()에 오류가 생긴것을 발견했다. userId를 비교하는 내용에서 that.id 같은 표현이 본래의 역할을 수행하고 있지 않아서 userId비교가 되지 않아서 수정되지 않은 것이다. 따라서 제대로 getter를 사용해서 값을 불러오게 수정했고 이름또한 that으로 통일 시켰다.
+#### Article
+```java
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Article that) ) return false;
+        return id != null && id.equals(that.getId());
+    }
+```
+#### ArticleComment
+```java
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof ArticleComment that)) return false;
+        return id != null && id.equals(that.getId());
+    }
+```
+#### UserAccount
+```java
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof UserAccount that)) return false;
+        return userId != null && userId.equals(that.getUserId());
+    }
+```
 ### 출처
 [게시판-만들기-인증-기능-구현](https://velog.io/@jhs000123/%EA%B2%8C%EC%8B%9C%ED%8C%90-%EB%A7%8C%EB%93%A4%EA%B8%B0-%EC%9D%B8%EC%A6%9D-%EA%B8%B0%EB%8A%A5-%EA%B5%AC%ED%98%84)
+[게시판-만들기-인증기능-구현-뷰](https://velog.io/@jhs000123/%EA%B2%8C%EC%8B%9C%ED%8C%90-%EB%A7%8C%EB%93%A4%EA%B8%B0-%EC%9D%B8%EC%A6%9D%EA%B8%B0%EB%8A%A5-%EA%B5%AC%ED%98%84-%EB%B7%B0)
