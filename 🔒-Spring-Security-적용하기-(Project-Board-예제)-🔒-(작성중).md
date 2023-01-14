@@ -9,8 +9,23 @@ implementation 'org.springframework.boot:spring-boot-starter-security'
 implementation 'org.thymeleaf.extras:thymeleaf-extras-springsecurity5'
 ```
 ### SecurityConfig
+#### 설정 전 모습
+설정을 안해주면 모든페이지가 잠기기때문에, 간단하게 설정한 모습!
+```java
+@Configuration
+public class SecurityConfig {
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
-
+        return http
+                .authorizeRequests(auth -> auth.anyRequest().permitAll())
+                .formLogin().and()
+                .build();
+    }
+```
+#### 설정 후 모습
+```java
+```
 ### DataRestConfig
 
 
