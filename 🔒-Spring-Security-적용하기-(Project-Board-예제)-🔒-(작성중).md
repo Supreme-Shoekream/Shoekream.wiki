@@ -248,3 +248,55 @@ public class DataRestConfig {
 }
 ```
 
+### 인증이 필요한 곳에는 @AuthenticationPrincipal BoardPrincipal boardPrincipal 매개변수를 추가한다!
+(ex)ArticleController
+```java
+@PostMapping("/{articleId}/delete")
+    public String deleteArticle(@PathVariable Long articleId,
+                                @AuthenticationPrincipal BoardPrincipal boardPrincipal
+    ){
+      
+        
+        articleService.deleteArticle(articleId, boardPrincipal.getUsername());
+
+        return "redirect:/articles";
+    }
+@PostMapping("/{articleId}/form")
+    public String updateArticle(@PathVariable Long articleId, ArticleRequest articleRequest,
+                                @AuthenticationPrincipal BoardPrincipal boardPrincipal
+    ){
+        articleService.updateArticle(articleId,articleRequest.toDto(boardPrincipal.toDto()));
+        return "redirect:/articles/" + articleId;
+    }
+@PostMapping("/form")
+    public String postNewArticle(ArticleRequest articleRequest,
+                                 @AuthenticationPrincipal BoardPrincipal boardPrincipal
+    ){
+        
+        articleService.saveArticle(articleRequest.toDto(boardPrincipal.toDto()));
+        return "redirect:/articles";
+    }
+```
+(ex)Service
+updateArticle을 보면 파라미터가 articleId, ArticleDto만 있지 유저의 정보는 추가되어있지 않은 모습이다. 따라서 작성된 게시글 작성자의 id와 인증된 사용자의 id가 같은 경우에만 수정을 할수 있어야 한다.
+```java
+ public void updateArticle(Long articleId,ArticleDto dto) {
+        try {
+            Article article = articleRepository.getReferenceById(articleId);
+            UserAccount userAccount = userAccountRepository.getReferenceById(dto.userAccountDto().userId());
+
+            if(article.getUserAccount().equals(userAccount)) {
+                if (dto.title() != null) {
+                    article.setTitle(dto.title());
+                }
+                if (dto.content() != null) {
+                    article.setContent(dto.content());
+                }
+                article.setHashtag(dto.hashtag());
+            }
+        } catch (EntityNotFoundException e) {
+            log.warn("게시글 업데이트 실패. 게시글을 수정하는데 필요한 정보를  찾을수 없습니다 - {}", e.getLocalizedMessage());
+        }
+    }
+```
+
