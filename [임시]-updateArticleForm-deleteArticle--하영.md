@@ -23,10 +23,17 @@
 * @PathVariable URI 변수 처리 (하나의 데이터, 객체를 GET 할 때 사용)
 * @RequestBody JSON 처리 (데이터를 저장할 때 사용)
 
-@AuthenticationPrincipal: 인증된 세션유저를 가져오기 위해 @AuthenticationPrincipal 어노테이션을 통해 BoardPrincipal를 구현한 유저 객체를
+## @AuthenticationPrincipal
+인증된 세션유저를 가져오기 위해 @AuthenticationPrincipal 어노테이션을 통해 BoardPrincipal를 구현한 유저 객체를
 주입할 때 사용
 
-### ArticleController
+## ModelMap
+@RequestMapping 메서드로 ModelAndView, Model, Map을 리턴하는 경우 모델 데이터가 뷰(view)에 전달된다
+이때 ModelMap Class는 View에 data를 심어 같이 전달해준다.
+<br>
+[Model, ModelMap, ModelAndView 차이점](https://javaoop.tistory.com/56)
+
+# 1. ArticleController
 ```
 @RequestMapping("articles")
 @Controller
@@ -65,11 +72,27 @@ public class ArticleController {
 }
 ```
 
-## 서비스란
+# 서비스란
 Service는 알맞은 정보를 가공하여 Controller에게 데이터를 넘긴다
 
-### ArticleService
+## @Transactional
+모든 작업들이 성공적으로 완료되어야 작업 묶음의 결과를 적용하고, 어떤 작업에서 오류가 발생했을 때는 이전에 있던 모든 작업들이 성공적이었더라도 없었던 일처럼 완전히 되돌리는 것
+<br>
+[트랜잭션(Transaction)이란?](https://tecoble.techcourse.co.kr/post/2021-05-25-transactional/)
+<br>
+[@Transaction(readOnly = true) 읽기전용 존재 이유](https://cupeanimus.tistory.com/90)
+<br>
+[:: 이중콜론](http://yoonbumtae.com/?p=2776)
+
+# 2. ArticleService
 ```
+    @Transactional(readOnly = true)
+    public ArticleDto getArticle(Long articleId){
+        return articleRepository.findById(articleId)
+                .map(ArticleDto::from)
+                .orElseThrow(() -> new EntityNotFoundException("게시글이 없습니다 - articleId: " + articleId));
+    }
+
     public void updateArticle(Long articleId, ArticleDto dto){
         try{
             Article article = articleRepository.getReferenceById(articleId);
@@ -86,10 +109,10 @@ Service는 알맞은 정보를 가공하여 Controller에게 데이터를 넘긴
     }
 ```
 
-## Repository란
+# Repository란
 Entity에 의해 생성된 DB에 접근하는 메서드 들을 사용하기 위한 인터페이스
 
-### ArticleRepository
+# 3. ArticleRepository
 ```
 @RepositoryRestResource
 public interface ArticleRepository extends
@@ -99,7 +122,7 @@ public interface ArticleRepository extends
 }
 ```
 
-### BoardPrincipal(record)
+# 4. BoardPrincipal(record)
 ```
 public record BoardPrincipal(
         String username,
@@ -192,7 +215,7 @@ public record BoardPrincipal(
 }
 ```
 
-### ArticleDto
+# 5. ArticleDto
 ```
 public record ArticleDto(
         Long id,
@@ -237,4 +260,75 @@ public record ArticleDto(
 }
 ```
 
+# 6. form.html
+```
+<header id="article-form-header" class="py-5 text-center">
+      <h1>게시글 작성</h1>
+</header>
 
+<form id="article-form">
+      <div class="row mb-3 justify-content-md-center">
+        <label for="title" class="col-sm-2 col-lg-1 col-form-label text-sm-end">제목</label>
+        <div class="col-sm-8 col-lg-9">
+          <input type="text" class="form-control" id="title" name="title" required>
+        </div>
+      </div>
+      <div class="row mb-3 justify-content-md-center">
+        <label for="content" class="col-sm-2 col-lg-1 col-form-label text-sm-end">본문</label>
+        <div class="col-sm-8 col-lg-9">
+          <textarea class="form-control" id="content" name="content" rows="5" required></textarea>
+        </div>
+      </div>
+      <div class="row mb-4 justify-content-md-center">
+        <label for="hashtag" class="col-sm-2 col-lg-1 col-form-label text-sm-end">해시태그</label>
+        <div class="col-sm-8 col-lg-9">
+          <input type="text" class="form-control" id="hashtag" name="hashtag">
+        </div>
+      </div>
+      <div class="row mb-5 justify-content-md-center">
+        <div class="col-sm-10 d-grid gap-2 d-sm-flex justify-content-sm-end">
+          <button type="submit" class="btn btn-primary" id="submit-button">저장</button>
+          <button type="button" class="btn btn-secondary" id="cancel-button">취소</button>
+        </div>
+      </div>
+    </form>
+```
+
+# 7. form.th.xml
+```
+<attr sel="#article-form-header/h1" th:text="${formStatus} ? '게시글 ' + ${formStatus.description} : _"/>
+
+    <attr sel="#article-form" th:action="${formStatus?.update} ? '/articles/' + ${article.id} + '/form' : '/articles/form'" th:method="post">
+        <attr sel="#title" th:value="${article?.title} ?: _"/>
+        <attr sel="#content" th:value="${article?.content} ?: _"/>
+        <attr sel="#hashtag" th:value="${article?.hashtag} ?: _"/>
+        <attr sel="#submit-button" th:text="${formStatus?.description} ?: _"/>
+        <attr sel="#cancel-button" th:onclick="'history.back()'"/>
+```
+
+th.xml에서 첫줄의 의미는
+
+`<attr sel="#article-form-header/h1" th:text="${formStatus} ? '게시글 ' + ${formStatus.description} : _"/>`
+
+html를 보면 article-form-header란 아이디를 가진 h1에는 "게시글 작성" 이라고 쓰여져 있다. 
+아래 FormStatus enum Type에 가서 상황과 상태에 알맞게 description 쓰여진 "저장" 또는 "수정"으로 바꿔준다
+
+![image](https://user-images.githubusercontent.com/97867479/212473567-e190c580-a04d-4631-93b0-8494faddff01.png)
+
+![image](https://user-images.githubusercontent.com/97867479/212473492-fee1ec53-0f04-462b-9aa7-10fe7cb290f7.png)
+
+# 8. FormStatus
+```
+public enum FormStatus {
+    CREATE("저장", false),
+    UPDATE("수정", true);
+
+    @Getter private final String description;
+    @Getter private final Boolean update;
+
+    FormStatus(String description, Boolean update){
+        this.description = description;
+        this.update = update;
+    }
+}
+```
