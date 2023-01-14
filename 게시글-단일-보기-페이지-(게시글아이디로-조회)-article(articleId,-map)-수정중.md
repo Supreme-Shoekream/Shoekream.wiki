@@ -30,9 +30,10 @@ public class ArticleController {
 * articleService에 존재하는 getArticleWithComments() 메소드에 articleId를 파라미터로 넣어 나온 값을ArticleWithCommentResponse에 존재하는 from() 메소드의 파라미터로 보내 리턴된 값을 ArticleWithCommentResponse형 변수 article에 넣어준다.
 * map.addAttribute("article", article): map에 ("article", article) 넣어줌 
    * 쉽게 이해하자면 addAttribute("변수이름 = key", "변수에 넣을 데이터값 = value")
-*map.addAttribute("articleComments", List.of()): map에 ("articleComments", List.of()) 넣어줌 -> 구현 안한듯❓
-*map.addAttribute("totalCount", articleService.getArticleCount()): map에 ("totalCount", articleService.getArticleCount()) 넣어줌 
+* map.addAttribute("articleComments", List.of()): map에 ("articleComments", List.of()) 넣어줌 -> 구현 안한듯❓
+* map.addAttribute("totalCount", articleService.getArticleCount()): map에 ("totalCount", articleService.getArticleCount()) 넣어줌 
    * totalCount에 articleService에 존재하는 getArticleCount() 메소드 값 넣어줌
+* 리턴은 detail.html
 
 
 ### ArticleWithCommentResponse
@@ -113,9 +114,28 @@ public record ArticleWithCommentResponse(
 
 
 
+### ArticleService
+```java
+@Transactional(readOnly = true)
+    public ArticleWithCommentsDto getArticleWithComments(Long articleId){ // 검색(보기)
+        return articleRepository.findById(articleId)
+                .map(ArticleWithCommentsDto::from)
+                .orElseThrow(() -> new EntityNotFoundException("게시글이 없습니다 - articleId: " + articleId));
+    }
+```
+* ArticleWithCommentsDto의 형태로 반환값이 있는 getArticleWithComments() 메소드
+   * 파라미터로 Long형 타입의 articleId를 받는다.
+* articleRepository.findById(articleId): articleId로 검색하여 값을 가져온다.
+* .map(ArticleDto::from): ArticleDto의 from()를 사용하여 나온 값을 .map()에 넣어준다.
+* .orElseThrow(() -> new EntityNotFoundException("게시글이 없습니다 - articleId: " + articleId)): 아니라면 게시글이 없음을 알리며 articleId값도 같이 알려준다
 
-
-
+```java
+ public long getArticleCount(){
+        return articleRepository.count();
+    }
+```
+* long형 타입의 리턴값이 있고, 파라미터를 받지 않는 getArticleCount() 메소드
+* 카운트해서 리턴값으로 넘겨줌
 
 
 
