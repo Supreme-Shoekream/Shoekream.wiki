@@ -124,3 +124,5 @@ function close_admin_delete(){
     document.querySelector(".layer_admin_delete").style.display = "none";
 }
 ```
+
+
