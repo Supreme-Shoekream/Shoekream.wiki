@@ -22,7 +22,7 @@ public enum FormStatus {
 }
 ```
 
-```
+```java
   @PostMapping ("/form")
     public String postNewArticle(
             @AuthenticationPrincipal BoardPrincipal boardPrincipal,   //세션 정보 UserDetails에 접근할 수 있는 어노테이션
@@ -32,9 +32,7 @@ public enum FormStatus {
         return "redirect:/articles";                                  //다시 게시글페이지로 이동
     }
 ```
-```
-
-
+```java
     public ArticleDto toDto(UserAccountDto userAccountDto) {
         return ArticleDto.of(
                 userAccountDto,
