@@ -77,8 +77,9 @@ public class SecurityConfig {
 }
 ```
 ### record BoardPrincipal
-설정을 더 해주기 전에 UserDetails 인터페이스를 적용한 record를 만들어준다!
-userAccountRepository에서 정보를 가져와야 보안쪽에서 얘가 사용자 권한을 줘도 되는 애인지 아닌지를 판단 할 것이다. findById에서 username을가져온뒤 UserAccountDto::from으로 mapping 받아온 것을 BoardPrinciapal로 받아온다.
+설정을 더 해주기 전에 UserDetails 인터페이스를 적용한 record를 만들어준다!     
+userAccountRepository에서 정보를 가져와야 보안쪽에서 얘가 사용자 권한을 줘도 되는 애인지 아닌지를 판단 할 것이다.    
+findById에서 username을가져온뒤 UserAccountDto::from으로 mapping 받아온 것을 BoardPrinciapal로 받아온다.
 ```java
 package com.koreait.projectboard.dto.security;
 
@@ -182,7 +183,52 @@ public record BoardPrincipal(
     }
 }
 ```
-### 
+유저의 구체적인 정보와 권한을 작성했으며 UserAccountDto에서 받아온 데이터로 BoardPrincipal로 만드는 팩토리 메소드와 BoardPrincipal을 UserAccountDto로 만드는 메소드도 구한다.
+### 다시 SecurityConfig
+```java
+// 이제 이 Optional에서 가져온 유저의 디테일한 정보까지 인증 구현에 사용할 수 있게 된다.
+    @Bean
+    public UserDetailsService userDetailsService(UserAccountRepository userAccountRepository){
+        return username -> userAccountRepository
+                .findById(username)          // Optional<UserAccount>
+                .map(UserAccountDto::from)   // Optional<UserAccountDto>
+                .map(BoardPrincipal::from)   // Optional<BoardPrincipal>
+                .orElseThrow(() -> new UsernameNotFoundException("유저를 찾을 수 없습니다 - username: " + username));
+    }
+// 패스워드 인코더 설정을 팩토리메소드에 있는 createDelegatingPasswordEncoder()로 위임해서 가져온다.
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return PasswordEncoderFactories.createDelegatingPasswordEncoder();
+    }
+
+```
+### JPAConfig
+#### 설정 전 모습
+초반에 auditorAware설정을 통해서 사용자 데이터를 임의로 설정
+```java
+@Bean
+public AuditorAware<String> auditorAware(){
+    return () -> Optional.of("관리자");    // 스프링 시큐리티로 인증 기능을 붙이게 될 때 수정할거임
+}
+```
+#### 설정 후 모습
+이제 사용자의 데이터를 userAccountRepository를 통해서 받아오기 때문에 이를 수정
+```java
+@EnableJpaAuditing
+@Configuration
+public class JpaConfig {
+    @Bean
+    public AuditorAware<String> auditorAware(){
+
+        return () -> Optional.ofNullable(SecurityContextHolder.getContext())
+                .map(SecurityContext::getAuthentication)
+                .filter(Authentication::isAuthenticated)
+                .map(Authentication::getPrincipal)
+                .map(BoardPrincipal.class::cast)
+                .map(BoardPrincipal::getUsername);  
+    }
+}
+```
 ### DataRestConfig
 
 
