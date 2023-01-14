@@ -93,3 +93,34 @@ public class Admin extends BaseEntity implements Auditable {    //regDate update
 }
 ```
 
+### Js
+```
+function pop_admin_delete(idx){
+    document.querySelector(".layer_admin_delete").style.display = "block";
+    const btn_delete = document.querySelector('.btn_delete');
+    btn_delete.addEventListener('click',()=>{
+        admindelete(idx)
+    });
+}
+function admindelete(idx){
+    fetch('http://localhost:8889/api/admin/'+idx, {
+        method: "DELETE",
+
+    })
+        .then((res) => {
+            alert('삭제 완료')
+            location.href='/admin/admin';
+            return;
+        })
+        .then((data) => {
+            console.log(data);
+            return;
+        })
+        .catch((err)=>{
+            alert(err);
+        })
+}
+function close_admin_delete(){
+    document.querySelector(".layer_admin_delete").style.display = "none";
+}
+```
