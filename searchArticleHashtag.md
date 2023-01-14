@@ -28,7 +28,8 @@
     }
 ```
 
-### 1-1-1. articleRepository.findByHashtag(hashtag, pageable): hashtag로 article 찾기
+### 1-1-1. articleRepository.findByHashtag(hashtag, pageable)
+* hashtag로 article 찾기
 ### 1-1-2. ArticleDto::from: findByHashtag로 찾아온 Article 객체를 Dto로 변환해주는 함수
 ```
 public static ArticleDto from(Article entity){
