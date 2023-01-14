@@ -16,7 +16,7 @@
 implementation 'org.springframework.boot:spring-boot-starter-security'
 implementation 'org.thymeleaf.extras:thymeleaf-extras-springsecurity5'
 ```
-### SecurityConfig
+### 🔐 SecurityConfig
 #### 설정 전 모습
 설정을 안해주면 무작정 로그인 페이지가 나타나기 때문에 그것을 막기위해 간단하게 설정한 모습!
 ```java
@@ -75,7 +75,7 @@ public class SecurityConfig {
     
 }
 ```
-### record BoardPrincipal
+### 🔑 record BoardPrincipal
 설정을 더 해주기 전에 UserDetails 인터페이스를 적용한 record를 만들어준다!     
 userAccountRepository에서 정보를 가져와야 보안쪽에서 얘가 사용자 권한을 줘도 되는 애인지 아닌지를 판단 할 것이다.    
 findById에서 username을가져온뒤 UserAccountDto::from으로 mapping 받아온 것을 BoardPrinciapal로 받아온다.
@@ -183,7 +183,7 @@ public record BoardPrincipal(
 }
 ```
 유저의 구체적인 정보와 권한을 작성했으며 UserAccountDto에서 받아온 데이터로 BoardPrincipal로 만드는 팩토리 메소드와 BoardPrincipal을 UserAccountDto로 만드는 메소드도 구한다.
-### 다시 SecurityConfig
+### 🔐 다시 SecurityConfig
 ```java
 // 이제 이 Optional에서 가져온 유저의 디테일한 정보까지 인증 구현에 사용할 수 있게 된다.
     @Bean
