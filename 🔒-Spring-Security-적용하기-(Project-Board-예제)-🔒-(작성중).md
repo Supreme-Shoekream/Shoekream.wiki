@@ -34,7 +34,17 @@ public class SecurityConfig {
 ```
 #### 설정 후 모습
 mvcMatchers{ }.permitAll() 이 안에 로그인 없이 들어갈 수 있는 페이지를 적는다.
-
+* .authorizeRequests() : 요청에 대한 권한을 지정할 수 있다.
+* .anyRequest().authenticated() : 인증이 되어야 한다는 이야기이다.
+* .anonymous() : 인증되지 않은 사용자도 접근할 수 있다.
+* .fullyAuthenticated() : 완전히 인증된 사용자만 접근할 수 있다.
+* .hasRole() or hasAnyRole() : 특정 권한을 가지는 사용자만 접근할 수 있다.
+* .hasAuthority() or hasAnyAuthority() : 특정 권한을 가지는 사용자만 접근할 수 있다.
+* .hasIpAddress() : 특정 아이피 주소를 가지는 사용자만 접근할 수 있다.
+* .access() : SpEL? 표현식에 의한 결과에 따라 접근할 수 있다.
+* .not() : 접근 제한 기능을 해제
+* .permitAll() or denyAll() : 접근을 전부 허용하거나 제한한다.
+* .rememberMe() : 로그인한 사용자만 접근할 수 있다. 리멤버기능 
 ```java
 @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
