@@ -76,7 +76,7 @@ public class SecurityConfig {
     
 }
 ```
-### 
+### record BoardPrincipal
 설정을 더 해주기 전에 UserDetails 인터페이스를 적용한 record를 만들어준다!
 userAccountRepository에서 정보를 가져와야 보안쪽에서 얘가 사용자 권한을 줘도 되는 애인지 아닌지를 판단 할 것이다. findById에서 username을가져온뒤 UserAccountDto::from으로 mapping 받아온 것을 BoardPrinciapal로 받아온다.
 ```java
