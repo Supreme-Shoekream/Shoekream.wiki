@@ -34,6 +34,11 @@ public class SecurityConfig {
 ```
 #### 설정 후 모습
 mvcMatchers{ }.permitAll() 이 안에 로그인 없이 들어갈 수 있는 페이지를 적는다.
+>※ antMatchers, mvcMatchers 차이
+>특정경로 지정해서 권한을 설정할때 antMatchers, mvcMatchers가 있는데 antMatchers는 URL 매핑 할때 개미패턴, mvcMatchers는 mvc패턴이다. antMatchers(”/info”) 하면 /info URL과 매핑 되지만 mvcMatchers(”/info”)는 /info/, /info.html 이 매핑이 가능하다.
+>* http.authorizeRequests() 메서드로 특정한 경로에 특정한 권한을 가진 사용자만 접근할 수 있도록 설정할 수 있다.
+>* mvcMatchers() : 특정 경로를 지정해서 권한 설정 가능
+>* formLogin() : 인증이 필요한 요청은 스프링시큐리티에서 사용하는 기본 Form Login Page 사용
 * .authorizeRequests() : 요청에 대한 권한을 지정할 수 있다.
 * .anyRequest().authenticated() : 인증이 되어야 한다는 이야기이다.
 * .anonymous() : 인증되지 않은 사용자도 접근할 수 있다.
@@ -62,6 +67,9 @@ mvcMatchers{ }.permitAll() 이 안에 로그인 없이 들어갈 수 있는 페�
 
         return  http.build();
     }
+```
+```java
+
 ```
 ### DataRestConfig
 
