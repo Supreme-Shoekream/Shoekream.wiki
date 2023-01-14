@@ -211,7 +211,7 @@ public AuditorAware<String> auditorAware(){
 }
 ```
 #### 설정 후 모습
-이제 사용자의 데이터를 userAccountRepository를 통해서 받아오기 때문에 이를 수정
+이제 사용자의 데이터를 userAccountRepository를 통해서 받아오기 때문에 수정
 ```java
 @EnableJpaAuditing
 @Configuration
@@ -219,15 +219,32 @@ public class JpaConfig {
     @Bean
     public AuditorAware<String> auditorAware(){
 
-        return () -> Optional.ofNullable(SecurityContextHolder.getContext())
-                .map(SecurityContext::getAuthentication)
-                .filter(Authentication::isAuthenticated)
-                .map(Authentication::getPrincipal)
-                .map(BoardPrincipal.class::cast)
-                .map(BoardPrincipal::getUsername);  
+        return () -> Optional.ofNullable(SecurityContextHolder.getContext()) //Optional<SecurityContext>
+                .map(SecurityContext::getAuthentication)                     //Optional<Authentication>
+                .filter(Authentication::isAuthenticated)                     //필터를 통해 인증여부 확인
+                .map(Authentication::getPrincipal)                           //Optional<Object>
+                .map(BoardPrincipal.class::cast)                             //Optional<BoardPrincipal>
+                .map(BoardPrincipal::getUsername);                           //Username 리턴
     }
 }
 ```
-### DataRestConfig
+* Spring security를 사용하게 되면, security와 관련된 정보를 가지고 있는 SecurityContextHolder
+* SecurityContextHolder.getContext를 통해 SecurityContext를 불러온다.
+* SecurityConetxt에서 Authentication 정보를 가져오면서 로그인이 되었는지를 확인하는 과정을 거친 뒤 에 로그인 정보인 Principal을 가져오게 된다.
+*  BoardPrincipal을 만든 이유!! 여기서 username을 가져오면서 정보를 리턴!
 
+### DataRestConfig
+* data rest 기본 설정은 id를 감추는 것인데, 회원 계정에 한해서 userId가 노출되게 함 
+* 타임리프에 id를 찍어주기 위해 사용!
+```java
+Configuration
+public class DataRestConfig {   
+    @Bean
+    public RepositoryRestConfigurer repositoryRestConfigurer(){
+        return RepositoryRestConfigurer.withConfig((config, cors) ->
+            config.exposeIdsFor(UserAccount.class)
+        );
+    }
+}
+```
 
