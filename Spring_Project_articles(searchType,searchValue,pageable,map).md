@@ -112,7 +112,7 @@ public record ArticleResponse(
     public static ArticleResponse of(Long id, String title, String content, String hashtag, LocalDateTime createdAt, String email, String nickname){
         return new ArticleResponse(id, title, content, hashtag, createdAt, email, nickname);
     }
-       // 매개변수를 사용해서 클래스의 인스턴스를 생성
+       // static이 붙은 멤버변수는 인스턴스를 생성하지 않아도 사용가능
 
     public static ArticleResponse from(ArticleDto dto){
         String nickname = dto.userAccountDto().nickname();
