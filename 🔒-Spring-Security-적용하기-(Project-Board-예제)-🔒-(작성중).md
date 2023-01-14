@@ -328,6 +328,25 @@ public void deleteArticleComment(Long articleCommentId, String userId){
         articleCommentRepository.deleteByIdAndUserAccount_UserId(articleCommentId,userId);
     }
 ```
-
+### header.html과 header.th.xml 
+#### html
+```html
+ <div class="text-end">
+      <span id="username" class="text-white me-2">username</span>
+      <a role="button" id="login" class="btn btn-outline-light me-2">Login</a>
+      <a role="button" id="logout" class="btn btn-outline-light me-2"></a>
+ </div>
+```
+#### th.xml
+```xml
+<?xml version="1.0"?>
+<thlogic xmlns:th="http://www.thymeleaf.org">
+    <attr sel="#home" th:href="@{/}"/>
+    <attr sel="#hashtag" th:href="@{/articles/search-hashtag}"/>
+    <attr sel="#username" sec:authorize="isAuthenticated()" sec:authentication="name"/>
+    <attr sel="#login" sec:authorize="!isAuthenticated()" th:href="@{/login}"/>
+    <attr sel="#logout" sec:authorize="isAuthenticated()" th:href="@{/logout}"/>
+</thlogic>
+```
 ### 출처
 [게시판-만들기-인증-기능-구현](https://velog.io/@jhs000123/%EA%B2%8C%EC%8B%9C%ED%8C%90-%EB%A7%8C%EB%93%A4%EA%B8%B0-%EC%9D%B8%EC%A6%9D-%EA%B8%B0%EB%8A%A5-%EA%B5%AC%ED%98%84)
