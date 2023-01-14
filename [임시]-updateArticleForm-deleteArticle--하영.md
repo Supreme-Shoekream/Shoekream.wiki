@@ -294,6 +294,8 @@ public record ArticleDto(
     </form>
 ```
 
+[Thymeleaf 기본문법](https://eblo.tistory.com/55)
+
 # 7. form.th.xml
 ```
 <attr sel="#article-form-header/h1" th:text="${formStatus} ? '게시글 ' + ${formStatus.description} : _"/>
