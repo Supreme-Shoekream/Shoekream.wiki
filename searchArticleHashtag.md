@@ -83,7 +83,7 @@ public class ArticleRepositoryCustomImpl extends QuerydslRepositorySupport imple
 
     @Override
     public List<String> findAllDistinctHashtags() {
-        QArticle article = QArticle.article; // QArticle 생성( 쿼리 메소드에서 Q클래스를 사용하는 이유: static이기 때문에 객체생성하지 않고 property 접근 가능
+        QArticle article = QArticle.article; // QArticle 생성( 쿼리 메소드에서 Q클래스를 사용하는 이유: static의 성격이기 때문에 객체생성하지 않고 property 접근 가능
         return from(article)   //getRequiredQuerydsl().createQuery(path).select(path)
                 .distinct()
                 .select(article.hashtag)
