@@ -18,11 +18,11 @@ toEntity() - UserAccoutDto.toEntity = UserAccount.of(...)
 ```
 #### Req
 #### Rep
-## 2. 내가 사용할 데이터 repository 쿼리메소드짜오기
-## 3. 내가 사용할 로직짜오기(read/list)
+## 2. 사용할 데이터 repository 쿼리메소드짜오기
+## 3. 사용할 로직짜오기(read/list)
 ## 4. 컨트롤러 만들기 + get방식으로 검색해서 테스트
 ## 5. 화면에 찍어보기(th.xml)
-## 6.  Api만들기(비동기 처리를 위한) - create/update/delete
+## 6. Api만들기(비동기 처리를 위한) - create/update/delete
 ## 7. 서비스/ 컨트롤러 만들기
 ## 8. 포스트맨을 통한 테스트 진행
 ## 9. fetch로 연결 진행
