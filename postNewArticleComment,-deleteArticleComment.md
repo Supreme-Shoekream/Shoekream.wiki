@@ -34,7 +34,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
         return "redirect:/articles/" + articleCommentRequest.articleId();
         // 글번호를 붙여서 리턴
         // redirect:/articles/{articleId}
-    }```
+    }
+```
 ```@PostMapping ("/{commentId}/delete")
     // post 형식으로 해당 url 호출시 메서드 실행
     public String deleteArticleComment(
@@ -50,7 +51,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
         return "redirect:/articles/" + articleId;
         // 글번호 붙여서 리턴
         // redirect:/articles/{articleId}
-    }```
+    }
+```
 ### service
 
 ### repository
