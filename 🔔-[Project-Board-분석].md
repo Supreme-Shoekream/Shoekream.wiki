@@ -1,5 +1,5 @@
 ## 1. Entity/Dto/req/rep 
-### UserAccount
+### 👩 UserAccount
 #### Entity - Class
 ```
 UserAccount: userId,userPassward, email, nickname, memo 컬럼
@@ -16,8 +16,24 @@ of메소드2 - create/update용(userId, userPassword, email, nickname, memo)
 from - Entity가 들어가서 Dto가 나온다.
 toEntity() - UserAccoutDto.toEntity = UserAccount.of(...)
 ```
-#### Req
-#### Rep
+### 🖼 Article
+#### Entity -class 
+```
+Article - id, userAccount, title, content, hashtag, Set<ArticleComment>
++ (createdBy, createdAt, modifiedBy, modifiedAt)
+빈생성자
+userAccount, title, content, hashtag 생성자
+외부에서쓸 of
+hashCode/equals
+```
+#### Dto(ArticleDto)
+```
+id, userAccountDto, title, content, hashtag, createdBy, createdAt, modifiedBy, modifiedAt
+of,from(id, userAccountDto, title, content, hashtag, createdBy, createdAt, modifiedBy, modifiedAt)
+toEntity(userAccountDto,title,content,hashtag)
+of
+```
+
 ## 2. 사용할 데이터 repository 쿼리메소드짜오기
 ## 3. 사용할 로직짜오기(read/list)
 ## 4. 컨트롤러 만들기 + get방식으로 검색해서 테스트
