@@ -59,10 +59,39 @@ public static ArticleDto from(Article entity){
 ## 3. articleService.getHashtags()
 ```
  public List<String> getHashtags(){
-        return articleRepository.findAllDistinctHashtags();
+        return articleRepository.findAllDistinctHashtags();  // 3-1
     }
 ```
 
+### 3-1-1. findAllDistinctHashtags()
+```
+public interface ArticleRepositoryCustom {
+    List<String> findAllDistinctHashtags();
+}
+```
+* Custom Repository
+   * 쿼리메소드로 해결할 수 없는 경우 코딩으로 구현하는 것. 기능 추가, 기존 기능에 덮어쓰기 모두 가능
+=> 위의 findAllDistinctHashtags() 메서드를 정의해주고 나면, 구현체를 만들어 줘야 함. 
+  구현체의 이름은 인터페이스의 이름에 Impl을 붙여서‼
+
+### 3-1-2. ArticleRepositoryCustomImpl
+```
+public class ArticleRepositoryCustomImpl extends QuerydslRepositorySupport implements ArticleRepositoryCustom {
+    public ArticleRepositoryCustomImpl() {
+        super(Article.class);  // 엔티티 타입을 super에 넘겨 준다. super: QuerydslRepository
+    }
+
+    @Override
+    public List<String> findAllDistinctHashtags() {
+        QArticle article = QArticle.article;
+        return from(article)
+                .distinct()
+                .select(article.hashtag)
+                .where(article.hashtag.isNotNull())
+                .fetch();
+    }
+}
+```
 
 
 
