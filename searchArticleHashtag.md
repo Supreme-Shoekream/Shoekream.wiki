@@ -58,6 +58,16 @@ public static ArticleDto from(Article entity){
 
 ## 3. articleService.getHashtags()
 ```
+ public List<String> getHashtags(){
+        return articleRepository.findAllDistinctHashtags();
+    }
+```
+
+
+
+
+# search-hashtag.th.xml
+```
 <attr sel="main" th:object="${articles}"> // 1번으로 내려준  Page<ArticleResponse> articles
 
 <attr sel="#hashtags" th:remove="all-but-first">  // 첫 번째 div 제외하고 삭제
