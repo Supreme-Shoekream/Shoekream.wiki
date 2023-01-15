@@ -328,13 +328,11 @@ html를 보면 article-form-header란 아이디를 가진 h1에는 "게시글 �
 
 ArticleController로 돌아가보면
 <br>
-게시글 수정에는 "update(수정)",
+게시글 수정에는 "update(수정)", 게시글 등록에는 "create(저장)" 으로 표시되게 하였다
 <br>
-* map.addAttribute("formStatus", FormStatus.UPDATE);
+map.addAttribute("formStatus", FormStatus.UPDATE);
 <br>
-게시글 등록에는 "create(저장)" 으로 표시되게 하였다
-<br>
-* map.addAttribute("formStatus", FormStatus.CREATE);
+map.addAttribute("formStatus", FormStatus.CREATE);
 
 ![image](https://user-images.githubusercontent.com/97867479/212473567-e190c580-a04d-4631-93b0-8494faddff01.png)
 
