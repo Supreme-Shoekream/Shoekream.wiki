@@ -1,5 +1,5 @@
 ### controller
-`package com.koreait.projectboard.controller;
+```package com.koreait.projectboard.controller;
 
 import com.koreait.projectboard.dto.UserAccountDto;
 import com.koreait.projectboard.dto.request.ArticleCommentRequest;
@@ -21,8 +21,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 // 중간제어자 역할
 // 필요한 로직 처리를 위한 서비스를 호출
 // @RestController - @Controller와 @ResponseBody가 결합된 어노테이션으로 컨트롤러 클래스의 각 메서드마다 @ResponseBody를 추가할 필요가 없음
-`
-` @PostMapping("/new")
+```
+``` @PostMapping("/new")
     // post 형식으로 해당 url 호출시 메서드 실행
     // /comments/new
     public String postNewArticleComment(
@@ -34,8 +34,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
         return "redirect:/articles/" + articleCommentRequest.articleId();
         // 글번호를 붙여서 리턴
         // redirect:/articles/{articleId}
-    }`
-`@PostMapping ("/{commentId}/delete")
+    }```
+```@PostMapping ("/{commentId}/delete")
     // post 형식으로 해당 url 호출시 메서드 실행
     public String deleteArticleComment(
             @PathVariable Long commentId,
@@ -50,7 +50,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
         return "redirect:/articles/" + articleId;
         // 글번호 붙여서 리턴
         // redirect:/articles/{articleId}
-    }`
+    }```
 ### service
 
 ### repository
