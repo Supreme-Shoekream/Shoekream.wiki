@@ -78,7 +78,7 @@ public interface ArticleRepositoryCustom {
 ```
 public class ArticleRepositoryCustomImpl extends QuerydslRepositorySupport implements ArticleRepositoryCustom {
     public ArticleRepositoryCustomImpl() {
-        super(Article.class);  // 엔티티 타입을 super에 넘겨 준다. super: QuerydslRepository
+        super(Article.class);  // 엔티티 타입을 super에 넘겨 준다. super: QuerydslRepositorySupport 
     }
 
     @Override
