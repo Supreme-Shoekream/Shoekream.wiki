@@ -101,6 +101,7 @@ public interface ArticleCommentRepository extends JpaRepository<ArticleComment, 
     }
 }
 ```
+![image](https://user-images.githubusercontent.com/105429685/212539094-d6022bde-79ad-435f-afde-4f3af994a7c8.png)
 ### ArticleCommentDto
 ```
 public record ArticleCommentDto(
