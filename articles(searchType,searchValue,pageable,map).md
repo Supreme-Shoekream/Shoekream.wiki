@@ -166,12 +166,21 @@ public record ArticleResponse(
                 )}"/>
             </attr>
 
+            // th:href="@{/articles(page=${articles.number} 동적으로 URL을 만들어줌
+            // 제목, 해시태그, 작성자, 작성일을 클릭할 때 내림차순. 한번더 클릭하면 현재 정렬기준에서 반대 차순으로 정렬
+
             <attr sel="tbody" th:remove="all-but-first">
                 <attr sel="tr[0]" th:each="article : ${articles}">
                     <attr sel="td.title/a" th:text="${article.title}" th:href="@{'/articles/'+${article.id}}"/>
                     <attr sel="td.hashtag" th:text="${article.hashtag}"/>
                     <attr sel="td.user-id" th:text="${article.nickname}"/>
                     <attr sel="td.created-at/time" th:datetime="${article.createdAt}" th:text="${#temporals.format(article.createdAt, 'yyyy-MM-dd')}"/>
+
+            // 데이터를 출력해주는 부분
+            // all-but-first = 첫번째 자식 노드를 제외하고 모든 자식 노드를 제거
+            // all = 자신을 포함한 모든 자식 노드를 제거
+            // body = 자신을 제외하고 모든 자식 노드를 제거
+            // tag = 자신은 제거하고 모든 자식은 제거하지 않음
 
                 </attr>
             </attr>
