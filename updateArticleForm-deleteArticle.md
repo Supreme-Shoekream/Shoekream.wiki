@@ -295,6 +295,17 @@ public record ArticleDto(
 ```
 
 [Thymeleaf 기본문법](https://eblo.tistory.com/55)
+[Thymeleaf 기본문법(영문)](https://www.thymeleaf.org/doc/tutorials/3.0/usingthymeleaf.html)
+
+Conditional operators:
+<br>
+If-then: (if) ? (then)
+<br>
+If-then-else: (if) ? (then) : (else)
+<br>
+Default: (value) ?: (defaultvalue)
+<br>
+No-Operation: _  "do nothing"
 
 # 7. form.th.xml
 ```
@@ -314,6 +325,16 @@ th.xml에서 첫줄의 의미는
 
 html를 보면 article-form-header란 아이디를 가진 h1에는 "게시글 작성" 이라고 쓰여져 있다. 
 아래 FormStatus enum Type에 가서 상황과 상태에 알맞게 description 쓰여진 "저장" 또는 "수정"으로 바꿔준다
+
+ArticleController로 돌아가보면
+<br>
+게시글 수정에는 "update(수정)",
+<br>
+* map.addAttribute("formStatus", FormStatus.UPDATE);
+<br>
+게시글 등록에는 "create(저장)" 으로 표시되게 하였다
+<br>
+* map.addAttribute("formStatus", FormStatus.CREATE);
 
 ![image](https://user-images.githubusercontent.com/97867479/212473567-e190c580-a04d-4631-93b0-8494faddff01.png)
 
