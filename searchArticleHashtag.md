@@ -83,8 +83,8 @@ public class ArticleRepositoryCustomImpl extends QuerydslRepositorySupport imple
 
     @Override
     public List<String> findAllDistinctHashtags() {
-        QArticle article = QArticle.article;
-        return from(article)
+        QArticle article = QArticle.article; // article 생성
+        return from(article)   //getRequiredQuerydsl().createQuery(path).select(path)
                 .distinct()
                 .select(article.hashtag)
                 .where(article.hashtag.isNotNull())
