@@ -4,7 +4,7 @@ management.endpoints.web.exposure.include: "*" # spring-boot-actuator 엔드포�
 
 logging:
   level:
-    com.koreait.projectboard: debug   # 필요한 부분만 로그가 뜨도록 함
+    com.supreme.shoekream: debug   # 필요한 부분만 로그가 뜨도록 함
     org.springframework.web.servlet: debug
     org.hibernate.type.descriptor.sql.BasicBinder: trace
 
