@@ -6,4 +6,41 @@
 # 재혁 - address, card, point
 # 윤영 - wish, conclusion
 # 주연 - board, follow, lk, reply, tag
+
+create table board(
+	idx int auto_increment primary key,
+    content varchar(255),
+    img varchar(255),
+    hashtag varchar(255)
+);
+
+create table follow(
+	idx int auto_increment primary key,
+    followerIdx int,
+    followingIdx int
+);
+
+create table lk(
+	idx int auto_increment primary key,
+    member_idx int,
+    board_idx int,
+    foreign key(member_idx) references member(idx) on update cascade on delete cascade,
+    foreign key(board_idx) references board(idx) on update cascade on delete cascade
+);
+
+create table reply(
+	idx int auto_increment primary key,
+    content varchar(255),
+    created_at datetime,
+    board_idx int,
+    foreign key(board_idx) references board(idx) on update cascade on delete cascade
+);
+
+create table tag(
+	idx int auto_increment primary key,
+    board_idx int,
+    product_idx int,
+    foreign key(board_idx) references board(idx) on update cascade on delete cascade,
+    foreign key(product_idx) references product(idx) on update cascade on delete cascade
+);
 # 동일 - penalty, product
