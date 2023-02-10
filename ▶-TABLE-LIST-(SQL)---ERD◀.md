@@ -40,7 +40,10 @@ create table tag(
 	idx int auto_increment primary key,
     board_idx int,
     product_idx int,
-    foreign key(board_idx) references board(idx) on update cascade on delete cascade,
+    foreign key(board_idx) references board(idx) on update casc
+
+ade on delete cascade,
     foreign key(product_idx) references product(idx) on update cascade on delete cascade
 );
+![SHOEKREAM_ERD](https://user-images.githubusercontent.com/61074722/217996965-acdc5922-661d-4eaf-b682-053d3b31865a.png)
 # 동일 - penalty, product
