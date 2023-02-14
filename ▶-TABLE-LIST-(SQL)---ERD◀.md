@@ -6,5 +6,9 @@
 # 재혁 - address, card, point
 # 윤영 - wish, conclusion
 # 주연 - board, follow, lk, reply, tag
-![SHOEKREAM_ERD](https://user-images.githubusercontent.com/61074722/218615410-dbd4eeec-a965-4b59-a3d0-0e8a9342091f.png)
 # 동일 - penalty, product
+
+
+
+
+![SHOEKREAM_ERD](https://user-images.githubusercontent.com/61074722/218615410-dbd4eeec-a965-4b59-a3d0-0e8a9342091f.png)
